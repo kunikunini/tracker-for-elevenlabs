@@ -25,7 +25,7 @@
 
 > PR：作者は ElevenLabs の独立したアフィリエイトです。下のリンクから登録・購入があると、作者が報酬を受け取る場合があります。
 
-- ElevenLabs をはじめる：https://try.elevenlabs.io/pedlp2m8r484
+- ElevenLabs をはじめる：https://try.elevenlabs.io/Tracker-Plus
 - 声を公開して収益化するまでの手順をまとめた教材：https://brmk.io/033pju
 
 ## はじめ方

@@ -25,7 +25,7 @@ This tool is for people who have shared a voice in the Voice Library. To get sta
 
 > Disclosure: the author is an independent ElevenLabs affiliate and may earn a commission if you sign up through this link.
 
-https://try.elevenlabs.io/pedlp2m8r484
+https://try.elevenlabs.io/Tracker-Plus
 
 ## Getting started
 

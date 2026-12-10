@@ -2,7 +2,7 @@
 
 // Links shown in the footer. Marked as PR (affiliate). Change or remove freely in your copy.
 const PROMO = {
-  elevenlabs: "https://try.elevenlabs.io/pedlp2m8r484",
+  elevenlabs: "https://try.elevenlabs.io/Tracker-Plus",
   guide: "https://brmk.io/033pju",
 };
 
