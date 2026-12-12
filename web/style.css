@@ -134,6 +134,8 @@ th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.find { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text); }
 .btn.find svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.btn.course svg { stroke: #e0507f; stroke-linejoin: round; }
+.btn.course .pr { font-size: 10px; font-weight: 700; line-height: 1; padding: 2px 5px; border-radius: 6px; color: #c23c69; background: rgba(224, 80, 127, .12); }
 .btn.link { border: 0; background: none; color: var(--down); padding: 0 6px; min-height: 28px; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
 
