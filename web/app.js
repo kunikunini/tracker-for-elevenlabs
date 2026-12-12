@@ -21,7 +21,6 @@ function applyI18n() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   $("findVoices").title = t("find_voices_title");
-  $("openCourse").title = t("open_course_title");
   document.querySelectorAll("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
   $("langSel").value = lang;
 }

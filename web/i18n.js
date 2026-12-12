@@ -1,7 +1,7 @@
 // UI strings. Add a language by adding another object with the same keys.
 window.I18N = {
   en: {
-    open_course: "Open the course", open_course_title: "Ritsuto’s course (affiliate link)", sync: "Sync", find_voices: "Find voices", find_voices_title: "Search Japanese voices on Voisearch", tab_dashboard: "Dashboard", tab_data: "Data", tab_settings: "Settings",
+    open_course: "Open the course", open_course_sub: "Ritsuto’s course · PR", find_voices_sub: "Search Japanese voices on Voisearch", to_creator: "Go to ElevenLabs Creator", pr_note: "PR: the author is an independent ElevenLabs affiliate and may earn a commission.", sync: "Sync", find_voices: "Find voices", find_voices_title: "Search Japanese voices on Voisearch", tab_dashboard: "Dashboard", tab_data: "Data", tab_settings: "Settings",
     setup_title: "Get started in 3 steps",
     setup_1: "Create an API key on ElevenLabs (\"Voices: Read\" permission is enough) and paste it in Settings.",
     setup_2: "Enter the Voice ID of your voice shared in the Voice Library.",
@@ -46,7 +46,7 @@ window.I18N = {
     promo_new: "New to ElevenLabs? Start here", promo_guide: "Guide: earn with your voice", pr: "(Affiliate links: the author is an independent ElevenLabs affiliate and may earn a commission.)",
   },
   ja: {
-    open_course: "教材を開く", open_course_title: "リツトさんの教材（アフィリエイトリンク）", sync: "同期", find_voices: "声を探す", find_voices_title: "Voisearch で日本語のボイスを探す", tab_dashboard: "ダッシュボード", tab_data: "データ", tab_settings: "設定",
+    open_course: "教材を開く", open_course_sub: "リツトさんの教材・PR", find_voices_sub: "Voisearchで日本語ボイスを検索", to_creator: "ElevenLabs Creatorへ", pr_note: "PR：作者は ElevenLabs の独立したアフィリエイトで、報酬を受け取る場合があります。", sync: "同期", find_voices: "声を探す", find_voices_title: "Voisearch で日本語のボイスを探す", tab_dashboard: "ダッシュボード", tab_data: "データ", tab_settings: "設定",
     setup_title: "3ステップではじめる",
     setup_1: "ElevenLabs で APIキーを作り（権限は「Voices: Read」だけでOK）、設定に貼り付けます。",
     setup_2: "Voice Library に公開した自分の声の Voice ID を入れます。",

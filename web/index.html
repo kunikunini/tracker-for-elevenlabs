@@ -18,8 +18,6 @@
   </div>
   <div class="top-actions">
     <span class="sync-state" id="syncState" role="status"></span>
-    <a class="btn find course" id="openCourse" href="https://brmk.io/033pju" target="_blank" rel="noopener sponsored"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span data-t="open_course">Open the course</span><small class="pr">PR</small></a>
-    <a class="btn find" id="findVoices" href="https://voisearch.kobakuni.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span data-t="find_voices">Find voices</span></a>
     <button class="btn primary" id="syncBtn" type="button" data-t="sync">Sync</button>
     <select id="langSel" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option></select>
   </div>
@@ -132,6 +130,22 @@ claude</pre>
     </div>
   </section>
 </main>
+
+<aside class="launch" aria-label="Links">
+  <a class="lpill course" id="openCourse" href="https://brmk.io/033pju" target="_blank" rel="noopener sponsored">
+    <span class="orb warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span>
+    <span class="lt"><b data-t="open_course">Open the course</b><small data-t="open_course_sub">Ritsuto's course · PR</small></span>
+  </a>
+  <a class="lpill finder" id="findVoices" href="https://voisearch.kobakuni.com/" target="_blank" rel="noopener">
+    <span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+    <span class="lt"><b data-t="find_voices">Find voices</b><small data-t="find_voices_sub">Search Japanese voices on Voisearch</small></span>
+  </a>
+  <a class="lpill creator" id="toCreator" href="https://try.elevenlabs.io/Tracker-Plus" target="_blank" rel="noopener sponsored">
+    <span class="orb dark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+    <span class="lt"><b data-t="to_creator">Go to ElevenLabs Creator</b><small data-t="pr_note">PR: the author is an independent ElevenLabs affiliate and may earn a commission.</small></span>
+    <svg viewBox="0 0 24 24" class="out" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+  </a>
+</aside>
 
 <footer class="foot">
   <span data-t="unofficial">Unofficial tool. Not affiliated with or endorsed by ElevenLabs.</span>
