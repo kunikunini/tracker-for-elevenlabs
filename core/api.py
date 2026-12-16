@@ -176,8 +176,8 @@ def sync(conn, progress=None):
         updates["use_case"] = use_case
     if not s["voice_name"] and voice.get("name"):
         updates["voice_name"] = voice["name"]
-    if not s["published_date"] and published_date(voice):
-        updates["published_date"] = published_date(voice)
+    # The publish date is not filled in from the API: the date ElevenLabs keeps is not always the day you count from,
+    # so you enter it yourself in Settings.
     if updates:
         db.set_settings(conn, updates)
 

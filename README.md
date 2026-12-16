@@ -32,7 +32,7 @@
 
 詳しい手順と、自分用にカスタムする方法（Claude Code での改造、スマホで見られる Web 版など）は [使い方ガイド](docs/guide.md) にまとめています。
 
-必要なもの：Mac / Windows / Linux、Python 3.9 以上（追加インストール不要）、ElevenLabs の APIキー。
+必要なもの：Mac / Windows / Linux、Python 3.9 以上（Mac はたいてい入っています。Windows は [python.org](https://www.python.org/downloads/) から入れます）、ElevenLabs の APIキー。
 
 ```bash
 git clone https://github.com/kunikunini/tracker-for-elevenlabs.git
@@ -46,15 +46,19 @@ python3 tracker.py
 2. **Voice ID**：Voice Library の自分のボイスの ID
 3. 「同期」を押す
 
-Mac は `start.command`、Windows は `start.bat` をダブルクリックでも起動できます。
+Mac は `start.command`、Windows は `start.bat` をダブルクリックでも起動できます（Windows でコマンドを打つときは `python3` のかわりに `py`）。
+Mac で「コマンドライン・デベロッパ・ツールをインストールしますか？」と出たら「インストール」を押し、終わったらもう一度打ちます。ZIP で落とした `start.command` が警告で開けないときは、「システム設定」→「プライバシーとセキュリティ」の下のほうにある「このまま開く」を押します（初回だけ）。
 
 ### 収益の取り込み
 
 収益・文字数・リクエストは API では取れないので、ElevenLabs の Voice Library の収益画面から CSV を書き出します。
 
-1. 期間を「公開した月から今月まで」にする
-2. 収益・キャラクター・リクエストの3つを CSV でエクスポート
-3. 「データ」タブにまとめてドロップ（またはコマンド `python3 tracker.py import --downloads`）
+1. ElevenLabs の「収益 → 分析」を開く（データタブのボタンからも開けます）
+2. 期間を「過去90日間」、粒度を「毎日」にする
+3. グラフの下の ↓ で CSV をダウンロード。「総収益」だけでOK（文字使用量・リクエスト数も入れたいときは、そのタブでもう一度 ↓）
+4. 「データ」タブにまとめてドロップ（またはコマンド `python3 tracker.py import --downloads`）
+
+はじめて使うときや、しばらく空いたときは、期間を「全期間」にした CSV も入れてください（ElevenLabs は100日を超える期間だと週ごとの CSV になります）。入れると、はじめからの合計が ElevenLabs とぴったりそろいます。
 
 毎回まるごと取り込み直して大丈夫です（同じ値は変化なし、変わった値は古い値を控えてから更新）。
 

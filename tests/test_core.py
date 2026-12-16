@@ -43,6 +43,55 @@ class CsvTests(Base):
         n = self.conn.execute("SELECT COUNT(*) FROM earnings_archive").fetchone()[0]
         self.assertEqual(n, 1)
 
+    def test_weekly_csv_stores_week_end_totals(self):
+        weekly = "Time,Revenue\n2026-09-07T00:00:00+0900,1\n2026-09-14T00:00:00+0900,2\n2026-09-21T00:00:00+0900,3\n"
+        r = csv_import.import_texts(self.conn, [weekly], today="2026-09-24")
+        rows = {e["date"]: e["revenue_usd"] for e in db.earnings(self.conn)}
+        self.assertEqual(rows, {"2026-09-13": 1.0, "2026-09-20": 3.0, "2026-09-24": 6.0})  # last week ends today
+        self.assertEqual(r["latest_date"], "2026-09-24")
+        self.assertEqual(r["weekly"], ["revenue_usd"])
+
+    def test_weekly_csv_corrects_level_of_daily_totals(self):
+        daily = "Time,Revenue\n" + "".join(f"2026-09-{d:02d}T00:00:00+0900,1\n" for d in range(14, 21))
+        csv_import.import_texts(self.conn, [daily])  # started at 0, but 2.5 was earned before 9/14
+        weekly = "Time,Revenue\n2026-09-07T00:00:00+0900,2.5\n2026-09-14T00:00:00+0900,7\n"
+        csv_import.import_texts(self.conn, [weekly], today="2026-09-21")
+        rows = {e["date"]: e["revenue_usd"] for e in db.earnings(self.conn)}
+        self.assertEqual(rows["2026-09-13"], 2.5)
+        self.assertEqual(rows["2026-09-14"], 3.5)  # the day-to-day gains stay the same
+        self.assertEqual(rows["2026-09-20"], 9.5)
+        again = csv_import.import_texts(self.conn, [weekly], today="2026-09-21")
+        self.assertEqual(again["replaced"] + again["added"], 0)
+
+    def test_daily_after_weekly_continues_from_the_week_total(self):
+        weekly = "Time,Revenue\n2026-09-07T00:00:00+0900,2\n2026-09-14T00:00:00+0900,7\n"
+        csv_import.import_texts(self.conn, [weekly], today="2026-09-20")  # 9/13 = 2, 9/20 = 9
+        daily = "Time,Revenue\n" + "".join(f"2026-09-{d:02d}T00:00:00+0900,1\n" for d in range(16, 23))
+        csv_import.import_texts(self.conn, [daily])  # starts mid-week: anchored on 9/20
+        rows = {e["date"]: e["revenue_usd"] for e in db.earnings(self.conn)}
+        self.assertEqual(rows["2026-09-20"], 9.0)
+        self.assertEqual(rows["2026-09-22"], 11.0)
+        self.assertEqual(rows["2026-09-16"], 5.0)  # 9/20 (9) minus the 5 days 9/16..9/20 = 4 before
+
+    def test_every_few_days_csv_is_refused(self):
+        buckets = "Time,Revenue\n2026-09-10T09:00:00+0900,1\n2026-09-13T21:00:00+0900,2\n2026-09-17T09:00:00+0900,3\n"
+        with self.assertRaisesRegex(ValueError, "not_daily_csv"):
+            csv_import.parse(buckets)
+
+    def test_short_export_continues_from_saved_total(self):
+        csv_import.import_texts(self.conn, [CSV_REVENUE], "v1")  # 01-30..02-01, total 3.5
+        later = "Time,Revenue\n2026-02-01T00:00:00+0900,0.5\n2026-02-02T00:00:00+0900,1.0\n"
+        r = csv_import.import_texts(self.conn, [later])
+        rows = {e["date"]: e for e in db.earnings(self.conn)}
+        self.assertAlmostEqual(rows["2026-02-01"]["revenue_usd"], 3.5)  # same as before
+        self.assertAlmostEqual(rows["2026-02-02"]["revenue_usd"], 4.5)
+        self.assertEqual(r["unchanged"], 1)
+
+    def test_gap_before_short_export_is_refused(self):
+        csv_import.import_texts(self.conn, [CSV_REVENUE], "v1")  # last saved day 02-01
+        with self.assertRaisesRegex(ValueError, "csv_gap"):
+            csv_import.import_texts(self.conn, ["Time,Revenue\n2026-02-05T00:00:00+0900,1\n"])
+
     def test_unknown_column(self):
         with self.assertRaises(ValueError):
             csv_import.parse("Time,Foo\n2026-01-01,1\n")
@@ -122,6 +171,31 @@ class CreatorTests(Base):
         self.assertEqual(metrics.current(conn)["values"]["language_creators"], 810)
         conn.close()
 
+
+class SyncTests(Base):
+    def test_sync_leaves_publish_date_for_you_to_enter(self):
+        db.set_settings(self.conn, {"voice_id": "v1"})
+        old_find, old_total = api.find_voice, api.total_count
+        api.find_voice = lambda voice_id, voice_name="": {"voice_id": "v1", "name": "Kuni", "date_unix": 1757116800, "cloned_by_count": 5}
+        api.total_count = lambda filters=None: 100
+        try:
+            api.sync(self.conn)
+        finally:
+            api.find_voice, api.total_count = old_find, old_total
+        s = db.get_settings(self.conn)
+        self.assertEqual((s["voice_name"], s["published_date"]), ("Kuni", ""))
+
+
+
+class OneDayChangeTests(Base):
+    def test_one_day_change_needs_the_day_before(self):
+        # weekly totals (a few days apart) are not a change from yesterday
+        db.upsert_earning(self.conn, "2026-03-07", {"revenue_usd": 10.0})
+        db.upsert_earning(self.conn, "2026-03-10", {"revenue_usd": 13.0})
+        self.assertIsNone(metrics.changes(self.conn, 1)["revenue_usd"])
+        self.assertAlmostEqual(metrics.changes(self.conn, 3)["revenue_usd"], 3.0)
+        db.upsert_earning(self.conn, "2026-03-11", {"revenue_usd": 14.5})
+        self.assertAlmostEqual(metrics.changes(self.conn, 1)["revenue_usd"], 1.5)
 
 if __name__ == "__main__":
     unittest.main()

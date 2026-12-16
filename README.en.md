@@ -31,7 +31,7 @@ https://try.elevenlabs.io/Tracker-Plus
 
 A step-by-step guide (in Japanese) with customization ideas is in [docs/guide.md](docs/guide.md).
 
-You need macOS / Windows / Linux, Python 3.9+ (no packages to install) and an ElevenLabs API key.
+You need macOS / Windows / Linux, Python 3.9+ (usually already there on a Mac; on Windows, install it from [python.org](https://www.python.org/downloads/); no packages to install) and an ElevenLabs API key.
 
 ```bash
 git clone https://github.com/kunikunini/tracker-for-elevenlabs.git
@@ -45,17 +45,19 @@ In the Settings tab:
 2. **Voice ID** of your voice in the Voice Library.
 3. Press **Sync**.
 
-On macOS you can double-click `start.command`; on Windows, `start.bat`.
+On macOS you can double-click `start.command`; on Windows, `start.bat` (on Windows, type `py` instead of `python3`).
+If macOS asks to install the command line developer tools, press Install and run the command again when it finishes. If macOS blocks a downloaded `start.command`, open System Settings → Privacy & Security and press "Open Anyway" near the bottom (first time only).
 
 ### Importing earnings
 
-Earnings, characters and requests are not available from the API. On the Voice Library earnings page:
+Earnings, characters and requests are not available from the API. Download them as CSV from ElevenLabs:
 
-1. Set the period from the month you published to now.
-2. Export Earnings, Characters and Requests as CSV.
-3. Drop all three into the Data tab (or run `python3 tracker.py import --downloads`).
+1. Open Earnings → Analytics on ElevenLabs (the Data tab has a button for it).
+2. Set the period to "Last 90 days" and the granularity to "Daily".
+3. Press ↓ under the chart. Earnings alone is enough (for characters and requests too, pick that tab and press ↓ again).
+4. Drop the files into the Data tab (or run `python3 tracker.py import --downloads`).
 
-Re-importing the full period is safe: unchanged values are skipped and changed values are archived before update.
+The first time, or after a long break, also import the CSV with the period set to "All time" (ElevenLabs gives weekly rows for periods over 100 days): it makes your all-time totals match ElevenLabs exactly. Importing the same CSV again is safe: unchanged values are skipped and changed values are archived before update.
 
 ## With Claude Code (recommended)
 

@@ -1,159 +1,116 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tracker for ElevenLabs</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="manage.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="11" width="3" height="10" rx="1.5"/><rect x="12" y="6" width="3" height="20" rx="1.5"/><rect x="18" y="9" width="3" height="14" rx="1.5"/><rect x="24" y="13" width="3" height="6" rx="1.5"/></svg>
-    <div>
-      <div class="brand-name">Tracker for ElevenLabs</div>
-      <div class="brand-sub" id="voiceLabel"></div>
-    </div>
+
+<!-- Studio: back wall, light beams, glossy floor -->
+<div class="studio" aria-hidden="true">
+  <div class="wall"><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i></div>
+  <div class="floor"><i class="caustic c1"></i><i class="caustic c2"></i><i class="caustic c3"></i></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lensDefs"></defs></svg>
+
+<div class="scene" id="scene">
+  <div class="sculpture" aria-hidden="true"><div class="wave-bars" id="waveBars"></div></div>
+
+  <div class="floorwave" aria-hidden="true">
+    <svg class="waves" viewBox="0 0 1200 300" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="wv1" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#ffffff"/><stop offset=".5" stop-color="#dfe5f7"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="wv2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#e9edfb"/><stop offset=".65" stop-color="#ffffff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path class="wl w1" stroke="url(#wv1)"/><path class="wl w2" stroke="url(#wv2)"/><path class="wl w3" stroke="url(#wv1)"/>
+    </svg>
   </div>
-  <div class="top-actions">
-    <span class="sync-state" id="syncState" role="status"></span>
-    <button class="btn primary" id="syncBtn" type="button" data-t="sync">Sync</button>
-    <select id="langSel" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option></select>
+
+  <!-- The app window -->
+  <section class="window glass obj" id="win">
+    <header class="win-bar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="2.6" height="6" rx="1.3"/><rect x="8.5" y="5" width="2.6" height="14" rx="1.3"/><rect x="13" y="7" width="2.6" height="10" rx="1.3"/><rect x="17.5" y="10" width="2.6" height="4" rx="1.3"/></svg></span>
+        <span class="name">Tracker for ElevenLabs</span>
+      </div>
+      <div class="actions">
+        <button class="btn pillow select-btn" id="periodBtn" type="button" aria-haspopup="listbox"><span class="val" id="periodVal"></span><svg viewBox="0 0 24 24" class="chev"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="btn jelly" id="syncBtn" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg><span data-t="sync"></span></button>
+      </div>
+    </header>
+
+    <div class="win-body" id="winBody">
+      <div class="view on" id="v-dash">
+        <div class="hero"><p class="eyebrow" id="dashEyebrow"></p><h1 data-t="today_numbers"></h1></div>
+        <div id="setupBox"></div>
+        <p class="stale-note" id="staleNote" hidden></p>
+        <div class="kpis" id="kpis"></div>
+        <article class="panel chart-card">
+          <div class="card-head">
+            <div><p class="k" id="chartTitle"></p><p class="big" id="chartBig"></p></div>
+            <div class="seg" role="radiogroup"><span class="seg-lens" aria-hidden="true"></span><button type="button" class="on" data-s="rev" data-t="seg_rev"></button><button type="button" data-s="users" data-t="seg_users"></button><button type="button" data-s="rank" data-t="seg_rank"></button></div>
+          </div>
+          <div class="chart" id="chart"><svg id="chartSvg"></svg><div class="tip" id="tip"><b></b><span></span></div><span class="cursor" id="cursor"></span></div>
+        </article>
+      </div>
+      <div class="view" id="v-data"></div>
+      <div class="view" id="v-settings"></div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="dock glass obj" aria-label="Views">
+   <div class="dock-in" role="tablist">
+    <span class="lens" aria-hidden="true"></span>
+    <button role="tab" type="button" class="tab on" data-tab="dash"><svg viewBox="0 0 24 24" class="ico"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span data-t="tab_dash"></span></button>
+    <button role="tab" type="button" class="tab" data-tab="data"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><span data-t="tab_data"></span></button>
+    <button role="tab" type="button" class="tab" data-tab="settings"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span data-t="tab_settings"></span></button>
+   </div>
+  </nav>
+
+  <!-- This month's profit -->
+  <aside class="side glass obj" id="side"></aside>
+
+  <a class="course glass obj" id="course" href="https://brmk.io/033pju" target="_blank" rel="noopener sponsored">
+    <span class="orb-btn warm"><svg viewBox="0 0 24 24" class="ico"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span>
+    <span class="finder-t"><b data-t="open_course"></b><small data-t="open_course_sub"></small></span>
+  </a>
+
+  <a class="finder glass obj" id="finder" href="https://voisearch.kobakuni.com/" target="_blank" rel="noopener">
+    <span class="orb-btn"><svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+    <span class="finder-t"><b data-t="find_voices"></b><small data-t="find_voices_sub"></small></span>
+  </a>
+
+  <a class="creator glass obj" id="creator" href="https://try.elevenlabs.io/Tracker-Plus" target="_blank" rel="noopener sponsored">
+    <span class="orb-btn dark"><svg viewBox="0 0 24 24" class="ico mic"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+    <span class="finder-t"><b data-t="to_creator"></b><small data-t="pr_note"></small></span>
+    <svg viewBox="0 0 24 24" class="ico out"><path d="M7 17L17 7M9 7h8v8"/></svg>
+  </a>
+
+  <!-- Detail cards: scroll to move the camera forward -->
+  <div class="corridor" id="corridor"></div>
+</div>
+
+<div class="morph" id="periodMenu" role="listbox">
+  <div class="morph-in">
+    <div class="morph-head" role="button" tabindex="0"><span data-t="period"></span><svg viewBox="0 0 24 24" class="chev"><path d="M6 15l6-6 6 6"/></svg></div>
+    <ul class="opts" id="periodOpts"></ul>
   </div>
-</header>
+</div>
 
-<nav class="tabs" role="tablist">
-  <button class="tab active" data-tab="dashboard" data-t="tab_dashboard">Dashboard</button>
-  <button class="tab" data-tab="data" data-t="tab_data">Data</button>
-  <button class="tab" data-tab="settings" data-t="tab_settings">Settings</button>
-</nav>
-
-<main>
-  <!-- Dashboard -->
-  <section class="page active" id="dashboard">
-    <div class="card setup" id="setupCard" hidden>
-      <h2 data-t="setup_title">Get started in 3 steps</h2>
-      <ol>
-        <li data-t="setup_1">Create an API key on ElevenLabs (Voices: Read permission is enough) and paste it in Settings.</li>
-        <li data-t="setup_2">Enter the Voice ID of your voice shared in the Voice Library.</li>
-        <li data-t="setup_3">Press Sync. Then import the earnings CSV in Data.</li>
-      </ol>
-      <button class="btn primary" type="button" data-goto="settings" data-t="open_settings">Open Settings</button>
-    </div>
-
-    <div class="stale" id="staleNote" hidden></div>
-    <div class="kpis" id="kpis"></div>
-
-    <div class="grid2">
-      <div class="card">
-        <div class="card-head"><h3 data-t="chart_earnings">Daily earnings (USD)</h3><select id="rangeSel" aria-label="Range"><option value="30">30d</option><option value="90" selected>90d</option><option value="3650" data-t="all">All</option></select></div>
-        <div class="chart" id="chartEarnings"></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3 data-t="chart_users">Users who added the voice</h3></div>
-        <div class="chart" id="chartUsers"></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3 data-t="chart_rank">Rank as top %</h3></div>
-        <div class="chart" id="chartRank"></div>
-        <div class="legend" id="rankLegend"></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3 data-t="monthly">Monthly</h3></div>
-        <div class="scroll"><table id="monthlyTable"></table></div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- Data -->
-  <section class="page" id="data">
-    <div class="card">
-      <h3 data-t="csv_title">Import earnings CSV</h3>
-      <p class="muted" data-t="csv_desc">On ElevenLabs, open the Voice Library earnings page, choose the full period since you published, and export Earnings, Characters and Requests as CSV. Drop all files here at once.</p>
-      <label class="drop" id="drop">
-        <input type="file" id="csvInput" accept=".csv,text/csv" multiple hidden>
-        <span data-t="csv_drop">Drop CSV files here or click to choose</span>
-      </label>
-      <p class="msg" id="csvMsg" role="status"></p>
-    </div>
-
-    <div class="card">
-      <h3 data-t="manual_title">Enter values by hand</h3>
-      <p class="muted" data-t="manual_desc">Cumulative totals since publishing, as shown on the earnings page. Leave a field empty if you don't know it.</p>
-      <form class="form-row" id="manualForm">
-        <label><span data-t="date">Date</span><input type="date" id="mDate" required></label>
-        <label><span data-t="revenue_usd">Earnings (USD)</span><input type="number" id="mRevenue" min="0" step="0.0001"></label>
-        <label><span data-t="credits">Characters</span><input type="number" id="mCredits" min="0" step="1"></label>
-        <label><span data-t="requests">Requests</span><input type="number" id="mRequests" min="0" step="1"></label>
-        <label class="wide"><span data-t="note">Note</span><input type="text" id="mNote" maxlength="200"></label>
-        <button class="btn primary" type="submit" data-t="save">Save</button>
-      </form>
-      <p class="msg" id="manualMsg" role="status"></p>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><h3 data-t="history">Saved earnings</h3></div>
-      <div class="scroll tall"><table id="earningsTable"></table></div>
-    </div>
-  </section>
-
-  <!-- Settings -->
-  <section class="page" id="settings">
-    <div class="card">
-      <h3 data-t="settings_voice">Your voice</h3>
-      <form class="form-grid" id="settingsForm">
-        <label class="wide"><span data-t="api_key">ElevenLabs API key</span>
-          <input type="password" id="sApiKey" autocomplete="off" placeholder="sk_...">
-          <small class="muted" id="sApiKeyState"></small>
-        </label>
-        <label><span>Voice ID</span><input type="text" id="sVoiceId" autocomplete="off" placeholder="e.g. 21m00Tcm4TlvDq8ikWAM"></label>
-        <label><span data-t="voice_name">Voice name</span><input type="text" id="sVoiceName" data-ph="auto"></label>
-        <label><span data-t="language">Language code</span><input type="text" id="sLanguage" maxlength="8" data-ph="auto"></label>
-        <label><span data-t="use_case">Use case</span><select id="sUseCase"></select></label>
-        <label><span data-t="published">Published on</span><input type="date" id="sPublished"></label>
-        <label><span data-t="fx">USD → JPY rate</span>
-          <span class="inline"><input type="number" id="sFx" min="0" step="0.01"><button class="btn" type="button" id="fxBtn" data-t="fetch">Fetch</button></span>
-          <small class="muted" id="sFxDate"></small>
-        </label>
-        <div class="wide actions"><button class="btn primary" type="submit" data-t="save">Save</button><span class="msg" id="settingsMsg" role="status"></span></div>
-      </form>
-      <p class="muted small" data-t="key_note">The key is saved only in the .env file on this computer. It is never sent anywhere except api.elevenlabs.io.</p>
-    </div>
-
-    <div class="card">
-      <h3 data-t="ai_title">Customize with your AI agent</h3>
-      <p data-t="ai_desc">Open this folder in Claude Code (or another coding agent) and ask in plain words, e.g. "add a chart of characters per user". CLAUDE.md explains the structure to the agent.</p>
-      <pre class="code">cd tracker-for-elevenlabs
-claude</pre>
-    </div>
-  </section>
-</main>
-
-<aside class="launch" aria-label="Links">
-  <a class="lpill course" id="openCourse" href="https://brmk.io/033pju" target="_blank" rel="noopener sponsored">
-    <span class="orb warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span>
-    <span class="lt"><b data-t="open_course">Open the course</b><small data-t="open_course_sub">Ritsuto's course · PR</small></span>
-  </a>
-  <a class="lpill finder" id="findVoices" href="https://voisearch.kobakuni.com/" target="_blank" rel="noopener">
-    <span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
-    <span class="lt"><b data-t="find_voices">Find voices</b><small data-t="find_voices_sub">Search Japanese voices on Voisearch</small></span>
-  </a>
-  <a class="lpill creator" id="toCreator" href="https://try.elevenlabs.io/Tracker-Plus" target="_blank" rel="noopener sponsored">
-    <span class="orb dark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
-    <span class="lt"><b data-t="to_creator">Go to ElevenLabs</b><small data-t="pr_note">PR: the author is an independent ElevenLabs affiliate and may earn a commission.</small></span>
-    <svg viewBox="0 0 24 24" class="out" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-  </a>
-</aside>
-
-<footer class="foot">
-  <span data-t="unofficial">Unofficial tool. Not affiliated with or endorsed by ElevenLabs.</span>
-  <span class="promo" id="promo"></span>
-</footer>
-
+<div class="track" id="track" aria-hidden="true"></div>
+<nav class="dots glass" id="dots"></nav>
+<nav class="back-nav" aria-label="Steps"><button type="button" class="back-top glass" id="backPrev"><svg viewBox="0 0 24 24" class="ico"><path d="M15 18l-6-6 6-6"/></svg><span data-t="back_prev"></span></button><button type="button" class="back-top glass" id="backTop" data-go="0"><svg viewBox="0 0 24 24" class="ico"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="back_top"></span></button></nav>
+<p class="hint" id="hint"><span class="mouse"></span><span data-t="scroll_hint"></span></p>
+<p class="toast" id="toast" role="status"></p>
+<p class="foot" data-t="unofficial"></p>
 <script src="i18n.js"></script>
-<script src="charts.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

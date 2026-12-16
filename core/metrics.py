@@ -26,6 +26,14 @@ def _last(rows, key):
     return None, None
 
 
+def _value_on(rows, key, date):
+    """Value of `key` on exactly that date (None when the day is not saved)."""
+    for row in rows:
+        if row["date"] == date:
+            return row.get(key)
+    return None
+
+
 def _value_on_or_before(rows, key, date):
     """Last non-null value of `key` with row date <= date."""
     best = None
@@ -90,6 +98,7 @@ def current(conn):
         "last_sync_at": snaps[-1].get("synced_at") if snaps else None,
         "stale_after_last_sync": stale,
         "days_public": days_public,
+        "days_from": (settings.get("published_date") or "")[:10] or None,
         "usd_jpy_rate": fx,
         "values": values,
         "meta": meta,
@@ -110,7 +119,8 @@ def changes(conn, days):
         start = (dt.date.fromisoformat(end) - dt.timedelta(days=days)).isoformat()
         for k in keys:
             now_v = _value_on_or_before(rows, k, end)
-            then_v = _value_on_or_before(rows, k, start)
+            # one day: only the day right before counts (a weekly total from a few days back is not "yesterday")
+            then_v = _value_on(rows, k, start) if days == 1 else _value_on_or_before(rows, k, start)
             out[k] = None if now_v is None or then_v is None else now_v - then_v
     return out
 

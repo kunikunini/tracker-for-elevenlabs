@@ -1,4 +1,5 @@
 .env
+.claude_audit.log
 data/
 __pycache__/
 *.pyc

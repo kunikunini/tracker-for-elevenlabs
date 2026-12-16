@@ -36,7 +36,7 @@ Earnings CSV export / manual entry ── core/csv_import.py, server ──► e
 | `core/csv_import.py` | earnings CSV parser (English and Japanese exports) |
 | `core/metrics.py` | current values, changes, monthly totals, chart series |
 | `core/server.py` | local HTTP server and JSON API |
-| `web/` | UI (`app.js` logic, `i18n.js` strings, `charts.js` SVG charts) |
+| `web/` | UI (`index.html` + `style.css`/`manage.css` (glass studio look shared with Plus), `app.js` logic and SVG charts, `i18n.js` strings, `fonts/` (OFL)) |
 
 ## Rules (do not break)
 

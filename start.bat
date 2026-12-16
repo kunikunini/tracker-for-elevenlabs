@@ -7,4 +7,8 @@ if %errorlevel%==0 (
 ) else (
   python tracker.py
 )
-if errorlevel 1 pause
+if errorlevel 1 (
+  echo.
+  echo If it said Python was not found: install Python from https://www.python.org/downloads/ then double-click start.bat again.
+  pause
+)
